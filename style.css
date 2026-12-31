@@ -1,0 +1,230 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f3f6fc;
+    color: #263449;
+    padding: 35px 18px;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+
+h1 {
+    color: #183b70;
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #718096;
+    margin-bottom: 30px;
+    font-size: 15px;
+}
+
+.card {
+    background: #ffffff;
+    padding: 25px;
+    margin-bottom: 22px;
+    border: 1px solid #e1e8f2;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(30, 64, 110, 0.06);
+}
+
+h2 {
+    color: #244b80;
+    font-size: 19px;
+    margin-bottom: 16px;
+}
+
+input, select {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin: 12px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #ffffff;
+    color: #263449;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #3978c6;
+}
+
+button {
+    background: #2864ad;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 5px 5px 5px 0;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #194b89;
+}
+
+#encodedResult,
+#errorResult,
+#correctionResult {
+    font-weight: 600;
+    margin-top: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}
+
+
+/* Header and description */
+
+header {
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* Hamming bit visualization */
+
+.bit-display {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin: 22px 0;
+    text-align: center;
+}
+
+.bit-box {
+    padding: 14px 5px;
+    border-radius: 9px;
+    border: 2px solid transparent;
+}
+
+.bit-box strong {
+    display: block;
+    font-size: 25px;
+    color: #183b70;
+}
+
+.bit-box span {
+    display: block;
+    font-size: 11px;
+    margin-top: 7px;
+    color: #475569;
+    font-weight: 600;
+}
+
+.parity-bit {
+    background: #dbeafe;
+    border-color: #93c5fd;
+}
+
+.data-bit {
+    background: #dcfce7;
+    border-color: #86efac;
+}
+
+.error-bit {
+    background: #fee2e2;
+    border-color: #ef4444;
+}
+
+.corrected-bit {
+    background: #bbf7d0;
+    border-color: #16a34a;
+}
+
+/* Legend */
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.legend span {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 10px;
+    border-radius: 5px;
+}
+
+.parity-legend {
+    background: #dbeafe;
+}
+
+.data-legend {
+    background: #dcfce7;
+}
+
+.error-legend {
+    background: #fee2e2;
+}
+
+.correct-legend {
+    background: #bbf7d0;
+}
+
+footer {
+    text-align: center;
+    color: #718096;
+    font-size: 12px;
+    padding: 20px;
+}
+
+@media (max-width: 550px) {
+    .bit-display {
+        gap: 4px;
+    }
+
+    .bit-box {
+        padding: 10px 2px;
+    }
+
+    .bit-box strong {
+        font-size: 19px;
+    }
+
+    .bit-box span {
+        font-size: 9px;
+    }
+}

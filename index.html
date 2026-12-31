@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamming Code Error Detection System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Hamming Code System</h1>
+        <p class="subtitle">
+            Error Detection and Correction using Hamming (7,4)
+        </p>
+    </header>
+
+    <div class="card">
+        <h2>1. Binary Data Input</h2>
+        <p>Enter 4 binary digits to generate a Hamming Code.</p>
+
+        <input type="text" id="dataInput" maxlength="4"
+               placeholder="Example: 1011">
+
+        <button onclick="generateCode()">Generate Hamming Code</button>
+    </div>
+
+    <div class="card">
+        <h2>2. Hamming Code Visualization</h2>
+        <p>Each box represents one bit in the Hamming Code.</p>
+
+        <div id="bitDisplay" class="bit-display">
+            <p>Your 7-bit code will appear here.</p>
+        </div>
+
+        <div class="legend">
+            <span class="parity-legend">Parity Bit</span>
+            <span class="data-legend">Data Bit</span>
+            <span class="error-legend">Error Bit</span>
+            <span class="correct-legend">Corrected Bit</span>
+        </div>
+
+        <p id="encodedResult">Generated Hamming Code: -</p>
+    </div>
+
+    <div class="card">
+        <h2>3. Error Simulation</h2>
+        <p>Select one bit position to simulate a transmission error.</p>
+
+        <label for="errorPosition">Bit Position:</label>
+
+        <select id="errorPosition">
+            <option value="1">Bit 1 (P1)</option>
+            <option value="2">Bit 2 (P2)</option>
+            <option value="3">Bit 3 (D1)</option>
+            <option value="4">Bit 4 (P4)</option>
+            <option value="5">Bit 5 (D2)</option>
+            <option value="6">Bit 6 (D3)</option>
+            <option value="7">Bit 7 (D4)</option>
+        </select>
+
+        <button onclick="simulateError()">Simulate Error</button>
+
+        <p id="errorResult">Received Code: -</p>
+    </div>
+
+    <div class="card">
+        <h2>4. Error Detection and Correction</h2>
+
+        <button onclick="correctError()">Detect and Correct Error</button>
+
+        <p id="syndromeResult">Syndrome: -</p>
+        <p id="correctionResult">Correction Result: -</p>
+    </div>
+
+    <footer>
+        <p>Hamming Code (7,4) | Even Parity</p>
+        <p>Computer Organization Project</p>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
